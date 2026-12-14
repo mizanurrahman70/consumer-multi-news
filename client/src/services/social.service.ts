@@ -19,17 +19,26 @@ const SHARE_LINK = /^https?:\/\/(?:www\.|m\.)?facebook\.com\/share\/(?:v|r)\//i;
  */
 async function resolveShareLink(video: FacebookVideo): Promise<FacebookVideo> {
   if (!SHARE_LINK.test(video.url)) return video;
+  return { ...video, url: await resolveShareUrl(video.url) };
+}
+
+/** Cached per share URL for a long time: a share link never changes where it points. */
+async function resolveShareUrl(shareUrl: string): Promise<string> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(CACHE_TAGS.facebookVideos);
+
   try {
-    const response = await fetch(video.url, {
+    const response = await fetch(shareUrl, {
       method: "HEAD",
       redirect: "follow",
       headers: { "user-agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/120", accept: "*/*" },
       signal: AbortSignal.timeout(5000),
     });
     const match = /facebook\.com\/(reel\/\d+|watch\/?\?v=\d+|[^/?#]+\/videos\/\d+)/i.exec(response.url);
-    return match ? { ...video, url: `https://www.facebook.com/${match[1]}/`.replace(/\/+$/, "/") } : video;
+    return match ? `https://www.facebook.com/${match[1]}/`.replace(/\/+$/, "/") : shareUrl;
   } catch {
-    return video;
+    return shareUrl;
   }
 }
 
