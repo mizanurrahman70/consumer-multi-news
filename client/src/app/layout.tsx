@@ -55,7 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html lang="bn" className={`${hindSiliguri.variable} ${barlowCondensed.variable}`}>
-      <body>
+      <body suppressHydrationWarning>
         <a
           href={`#${SECTION_IDS.main}`}
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-90 focus:bg-canvas focus:p-2"
