@@ -1,0 +1,6 @@
+/** Browser fetch for the site's own JSON endpoints; throws so SWR can expose `error`. */
+export async function fetchJson(url) {
+  const response = await fetch(url, { headers: { Accept: "application/json" } });
+  if (!response.ok) throw new Error(`Request failed: ${url} (HTTP ${response.status})`);
+  return await response.json();
+}

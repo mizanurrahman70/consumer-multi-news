@@ -1,0 +1,13 @@
+import Link from "next/link";
+
+import logo from "@/assets/images/logo.png";
+import { CmsImage } from "@/components/ui/CmsImage";
+
+/** Header logo linking back to the home page. */
+export function Logo({ siteName, image }) {
+  return (
+    <Link href="/" aria-label={`${siteName} home`} className="shrink-0">
+      <CmsImage image={image} fallback={logo} alt={siteName} preload className="h-[52px] w-auto nav:h-[68px]" />
+    </Link>
+  );
+}
