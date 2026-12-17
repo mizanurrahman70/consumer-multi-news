@@ -48,13 +48,13 @@ export const SITE_SETTINGS = {
 const link = (label: string, url: string, isExternal = false) => ({ label, url, isExternal });
 
 const headerMenu = [
-  link('Home', '#top'),
-  link('Latest Videos', '#latest'),
-  link('Reels', '#reels'),
-  link('Facebook', '#facebook'),
-  link('Instagram', '#instagram'),
+  link('Home', '/'),
+  link('Latest Videos', '/latest'),
+  link('Reels', '/reels'),
+  link('Facebook', '/facebook'),
+  link('Instagram', '/instagram'),
   link('Live', social.youtubeLive, true),
-  link('Send a Tip', '#tip'),
+  link('Send a Tip', '/tip'),
 ];
 
 export const NAVIGATION = {
@@ -63,7 +63,7 @@ export const NAVIGATION = {
   footerColumns: [
     {
       title: 'Watch',
-      links: [link('Latest videos', '#latest'), link('Shorts', social.youtubeShorts, true), link('Live', social.youtubeLive, true)],
+      links: [link('Latest videos', '/latest'), link('Shorts', social.youtubeShorts, true), link('Live', social.youtubeLive, true)],
     },
     {
       title: 'Company',

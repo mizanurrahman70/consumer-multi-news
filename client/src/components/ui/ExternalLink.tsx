@@ -9,7 +9,7 @@ type ExternalLinkProps = ComponentPropsWithoutRef<"a"> & {
 
 /**
  * Link for CMS-provided URLs: external ones open in a new tab with safe rel
- * attributes, site paths ("/about-us", "/#latest") use client-side navigation.
+ * attributes, site paths ("/about-us", "/latest") use client-side navigation.
  */
 export function ExternalLink({ external = true, href, ...props }: ExternalLinkProps) {
   if (external) return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />;

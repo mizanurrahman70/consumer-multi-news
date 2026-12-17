@@ -9,10 +9,10 @@ interface LogoProps {
   image: MediaImage | null;
 }
 
-/** Header logo linking back to the top of the home page. */
+/** Header logo linking back to the home page. */
 export function Logo({ siteName, image }: LogoProps) {
   return (
-    <Link href="/#top" aria-label={`${siteName} home`} className="shrink-0">
+    <Link href="/" aria-label={`${siteName} home`} className="shrink-0">
       <CmsImage image={image} fallback={logo} alt={siteName} preload className="h-[52px] w-auto nav:h-[68px]" />
     </Link>
   );

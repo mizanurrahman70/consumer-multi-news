@@ -1,5 +1,6 @@
 import "server-only";
 
+import { SECTION_ROUTES } from "@/config/navigation";
 import { toMediaImage } from "@/lib/strapi/media";
 import type {
   StrapiButton,
@@ -24,9 +25,14 @@ export function text(value: string | null | undefined): string | null {
   return trimmed ? trimmed : null;
 }
 
-/** "#latest" only works on the home page; "/#latest" works from every page. */
+/**
+ * Section links ("#latest", "/#latest") → their page route ("/latest").
+ * Other "#anchor" links become "/#anchor" so they work from every page.
+ */
 export function resolveHref(href: string): string {
-  return href.startsWith("#") && href.length > 1 ? `/${href}` : href;
+  const anchor = href.startsWith("/#") ? href.slice(2) : href.startsWith("#") ? href.slice(1) : null;
+  if (!anchor) return href;
+  return SECTION_ROUTES[anchor] ?? `/#${anchor}`;
 }
 
 export function toLink(raw: StrapiLink | null | undefined): LinkItem | null {
